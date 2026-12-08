@@ -55,3 +55,15 @@ li {
   padding: 10px;
   border-bottom: 1px solid #eee;
 }
+h3 {
+  margin-top: 25px;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 14px;
+  color: #888;
+}

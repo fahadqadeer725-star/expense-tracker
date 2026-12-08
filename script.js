@@ -3,6 +3,7 @@ const titleInput = document.getElementById("title");
 const amountInput = document.getElementById("amount");
 const categoryInput = document.getElementById("category");
 const list = document.getElementById("expense-list");
+const categoryList = document.getElementById("category-list");
 const totalEl = document.getElementById("total");
 
 let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
@@ -13,10 +14,14 @@ function save() {
 
 function render() {
   list.innerHTML = "";
+  categoryList.innerHTML = "";
   let total = 0;
+  const categoryTotals = {};
 
   expenses.forEach(function (expense, index) {
     total += expense.amount;
+    categoryTotals[expense.category] =
+      (categoryTotals[expense.category] || 0) + expense.amount;
 
     const li = document.createElement("li");
     li.innerHTML =
@@ -25,6 +30,13 @@ function render() {
       '<button onclick="deleteExpense(' + index + ')">X</button></span>';
     list.appendChild(li);
   });
+
+  for (const category in categoryTotals) {
+    const li = document.createElement("li");
+    li.innerHTML =
+      "<span>" + category + "</span><span>PKR " + categoryTotals[category] + "</span>";
+    categoryList.appendChild(li);
+  }
 
   totalEl.textContent = total;
 }

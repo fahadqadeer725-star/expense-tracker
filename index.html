@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,7 +12,7 @@
     <h1>PKR Expense Tracker</h1>
 
     <form id="expense-form">
-      <input type="text" id="title" placeholder="Kharcha (e.g. Lunch)" required>
+      <input type="text" id="title" placeholder="Expense (e.g. Lunch)" required>
       <input type="number" id="amount" placeholder="Amount (PKR)" required>
       <select id="category">
         <option>Food</option>
@@ -24,7 +25,13 @@
 
     <h2>Total: PKR <span id="total">0</span></h2>
 
+    <h3>By Category</h3>
+    <ul id="category-list"></ul>
+
+    <h3>All Expenses</h3>
     <ul id="expense-list"></ul>
+
+    <p class="footer">Made by Fahad Qadeer</p>
   </div>
 
   <script src="script.js"></script>
